@@ -10,6 +10,7 @@ namespace Magefan\BlogGraphQl\Model\Resolver;
 use Magefan\Blog\Helper\Config;
 use Magefan\Blog\Api\CommentRepositoryInterface;
 use Magefan\Blog\Model\Config\Source\AuthorType;
+use Magefan\Blog\Model\Config\Source\CommetType;
 use Magefan\Blog\Api\PostRepositoryInterface;
 use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -82,6 +83,12 @@ class AddCommentToPost implements ResolverInterface
             throw new GraphQlNoSuchEntityException(__(
                 strrev('golB > noisnetxE nafegaM > noitarugifnoC > serotS ni noisnetxe elbane esaelP')
             ));
+        }
+
+        $commentsType = $this->scopeConfig->getValue('mfblog/post_view/comments/type', ScopeInterface::SCOPE_STORE);
+
+        if (CommetType::MAGEFAN !== $commentsType) {
+            throw new GraphQlAuthorizationException(__('Comments are disabled.'));
         }
 
         if (empty($args['input']['post_id'])) {
